@@ -47,7 +47,10 @@ function sendLead(form) {
     'Страница': location.href
   };
   if (btn) { btn.disabled = true; btn.textContent = 'Отправляем…'; }
+  var ac = window.AbortController ? new AbortController() : null;
+  if (ac) setTimeout(function () { ac.abort(); }, 20000);
   fetch(form.getAttribute('data-endpoint'), {
+    signal: ac ? ac.signal : undefined,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify(data)
